@@ -1,5 +1,5 @@
 {
-	"geode": "5.0.0-beta.4",
+	"geode": "5.10.1",
 	"gd": {
 		"win": "2.2081",
 		"mac": "2.2081",
@@ -8,10 +8,10 @@
 	},
 	"id": "raydeeux.justenoughkeybinds",
 	"name": "JustEnoughKeybinds",
-	"version": "v1.0.2",
+	"version": "v1.0.3",
 	"developer": "RayDeeUx",
 	"description": "Read the mod name. (Formerly part of ErysEdits.)",
-	"repository": "https://github.com/RayDeeUx/JustEnoughKeybinds",
+	"repository": "https://codeberg.org/RayDeeUx/JustEnoughKeybinds",
 	"settings": {
 		"enabled": {
 			"name": "Enabled",
