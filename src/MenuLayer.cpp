@@ -4,46 +4,30 @@
 
 using namespace geode::prelude;
 
-class $modify(IHateGarageReimaginedMenuLayer, MenuLayer) {
-	static void onModify(auto& self) {
-		(void) self.setHookPriority("MenuLayer::init", Priority::Early);
+$on_game(Loaded) {
+	Manager* manager = Manager::getSharedInstance();
+	for (const Mod* mod : Loader::get()->getAllMods()) {
+		const std::string& modID = mod->getID();
+		if (!Utils::isModLoaded(modID)) continue;
+		if (!manager->isRedash && modID == "ninxout.redash") manager->isRedash = true;
+		if (!manager->isGlobed && modID == "dankmeme.globed2") manager->isGlobed = true;
+		if (!manager->isBetterInfo && modID == "cvolton.betterinfo") manager->isBetterInfo = true;
+		if (!manager->isLevelSize && modID == "hiimjustin000.level_size") manager->isLevelSize = true;
+		if (!manager->isFineOutline && modID == "alphalaneous.fine_outline") manager->isFineOutline = true;
+		if (!manager->isSeparateDualIcons && modID == "weebify.separate_dual_icons") manager->isSeparateDualIcons = true;
+		if (!manager->isGeodeInPauseMenu && modID == "hiimjustin000.geode_in_pause_menu") manager->isGeodeInPauseMenu = true;
 	}
-	bool init() {
-		if (!MenuLayer::init()) return false;
-		Manager* manager = Manager::getSharedInstance();
-		if (manager->calledAlready) return true;
-		manager->calledAlready = true;
-		for (const Mod* mod : Loader::get()->getAllMods()) {
-			const std::string& modID = mod->getID();
-			if (!Utils::isModLoaded(modID)) continue;
-			if (!manager->isRedash && modID == "ninxout.redash") manager->isRedash = true;
-			if (!manager->isGlobed && modID == "dankmeme.globed2") manager->isGlobed = true;
-			if (!manager->isBetterInfo && modID == "cvolton.betterinfo") manager->isBetterInfo = true;
-			if (!manager->isLevelSize && modID == "hiimjustin000.level_size") manager->isLevelSize = true;
-			if (!manager->isFineOutline && modID == "alphalaneous.fine_outline") manager->isFineOutline = true;
-			if (!manager->isSeparateDualIcons && modID == "weebify.separate_dual_icons") manager->isSeparateDualIcons = true;
-			if (!manager->isGeodeInPauseMenu && modID == "hiimjustin000.geode_in_pause_menu") manager->isGeodeInPauseMenu = true;
-		}
-		log::info("manager->isRedash: {}", manager->isRedash);
-		log::info("manager->isGlobed: {}", manager->isGlobed);
-		log::info("manager->isBetterInfo: {}", manager->isBetterInfo);
-		log::info("manager->isLevelSize: {}", manager->isLevelSize);
-		log::info("manager->isFineOutline: {}", manager->isFineOutline);
-		log::info("manager->isSeparateDualIcons: {}", manager->isSeparateDualIcons);
-		log::info("manager->isGeodeInPauseMenu: {}", manager->isGeodeInPauseMenu);
-		return true;
-	}
-};
+}
 
 #define DEFINE_KEYBIND\
 	void defineKeybind(std::string id, std::function<void()> callback) {\
 		this->addEventListener(\
-            KeybindSettingPressedEventV3(Mod::get(), id),\
-            [this, callback](Keybind const& keybind, bool down, bool repeat, double timestamp) {\
+			KeybindSettingPressedEventV3(Mod::get(), id),\
+			[this, callback](Keybind const& keybind, bool down, bool repeat, double timestamp) {\
 				if (!down || repeat) return;\
 				callback();\
-            }\
-        );\
+			}\
+		);\
 	}
 
 #define PRESS(query) Utils::activateButtonSafe(query, this);

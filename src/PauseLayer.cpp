@@ -8,12 +8,12 @@ using namespace geode::prelude;
 class $modify(MyPauseLayer, PauseLayer) {
 	void defineKeybind(std::string id, std::function<void()> callback) {
 		this->addEventListener(
-            KeybindSettingPressedEventV3(Mod::get(), id),
-            [this, callback](Keybind const& keybind, bool down, bool repeat, double timestamp) {
+			KeybindSettingPressedEventV3(Mod::get(), id),
+			[this, callback](Keybind const& keybind, bool down, bool repeat, double timestamp) {
 				if (!down || repeat) return;
 				callback();
-            }
-        );
+			}
+		);
 	}
 	void customSetup() {
 		PauseLayer::customSetup();

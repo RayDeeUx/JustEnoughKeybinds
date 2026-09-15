@@ -9,12 +9,12 @@ using namespace geode::prelude;
 #define DEFINE_KEYBIND\
 	void defineKeybind(std::string id, std::function<void()> callback) {\
 		this->addEventListener(\
-            KeybindSettingPressedEventV3(Mod::get(), id),\
-            [this, callback](Keybind const& keybind, bool down, bool repeat, double timestamp) {\
+			KeybindSettingPressedEventV3(Mod::get(), id),\
+			[this, callback](Keybind const& keybind, bool down, bool repeat, double timestamp) {\
 				if (!down || repeat) return;\
 				callback();\
-            }\
-        );\
+			}\
+		);\
 	}
 
 #define BUTTON typeinfo_cast<CCMenuItemSpriteExtra*>
