@@ -131,9 +131,9 @@ class $modify(MyGJGarageLayer, GJGarageLayer) {
 	RETURN_IF_UNFOCUSED
 
 #define FINE_OUTLINE Manager::getSharedInstance()->isFineOutline
-#define OUTLINE_ID "alphalaneous.fine_outline"
-#define FIND_COLOR(color) "buttons-menu > " color "-button"
-#define FIND_OTHER_COLOR(color) OUTLINE_ID "/color-tabs-menu > " color "-button"
+#define OUTLINE_ID "mat.finest_outline"
+#define FIND_COLOR(color) "colors-layer > buttons-menu > " color "-button"
+#define FIND_OTHER_COLOR(color) "colors-layer > " OUTLINE_ID "/color-tabs-menu > " color "-button"
 #define PRESS_COLOR(color)\
 	if (!FINE_OUTLINE) return PRESS(FIND_COLOR(color));\
 	return PRESS(FIND_OTHER_COLOR(color))
@@ -157,7 +157,7 @@ class $modify(MyCharacterColorPage, CharacterColorPage) {
 		this->defineKeybind("garage-outline", [this]() {
 			EARLY_RETURN
 			if (!FINE_OUTLINE) return;
-			PRESS("alphalaneous.fine_outline/color-tabs-menu > alphalaneous.fine_outline/outline-button")
+			PRESS("colors-layer > mat.finest_outline/color-tabs-menu > mat.finest_outline/outline-button")
 		});
 		return true;
 	}

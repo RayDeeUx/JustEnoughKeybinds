@@ -142,7 +142,7 @@ class $modify(MyLevelSearchLayer, LevelSearchLayer) {
 		});
 		this->defineKeybind("level-search-quick-sent", [this]() {
 			EARLY_RETURN
-			PRESS_QUICK("sent")
+			PRESS_QUICK("hyped")
 		});
 		this->defineKeybind("level-search-quick-magic", [this]() {
 			EARLY_RETURN

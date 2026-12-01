@@ -1,4 +1,4 @@
-#include <Geode/modify/MoreOptionsLayer.hpp>
+#include <Geode/modify/GameSettingsLayer.hpp>
 #include "Utils.hpp"
 
 using namespace geode::prelude;
@@ -17,17 +17,45 @@ using namespace geode::prelude;
 #define PRESS(query) Utils::activateButtonSafe(query, this);
 #define RETURN_IF_DISABLED(setting) if (!Utils::modEnabled() || !Utils::getBool(setting)) return;
 
-class $modify(MyMoreOptionsLayer, MoreOptionsLayer) {
+class $modify(MyGameSettingsLayer, GameSettingsLayer) {
 	DEFINE_KEYBIND
-	bool init() {
-		if (!MoreOptionsLayer::init()) return false;
+	bool init(GJBaseGameLayer* bgl, int probPage) {
+		if (!GameSettingsLayer::init(bgl, probPage)) return false;
 		this->defineKeybind("previous-options-page", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS("main-layer > togglers-menu > left-arrow-button")
+			PRESS("main-layer > button-menu > prev-button")
 		});
 		this->defineKeybind("next-options-page", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS("main-layer > togglers-menu > right-arrow-button")
+			PRESS("main-layer > button-menu > next-button")
+		});
+		this->defineKeybind("gameplay-tab", [this]() {
+			RETURN_IF_DISABLED("moreOptionsLayer")
+			PRESS("main-layer > tab-menu > gameplay-button")
+		});
+		this->defineKeybind("visual-tab", [this]() {
+			RETURN_IF_DISABLED("moreOptionsLayer")
+			PRESS("main-layer > tab-menu > visual-button")
+		});
+		this->defineKeybind("practice-tab", [this]() {
+			RETURN_IF_DISABLED("moreOptionsLayer")
+			PRESS("main-layer > tab-menu > practice-button")
+		});
+		this->defineKeybind("editor-tab", [this]() {
+			RETURN_IF_DISABLED("moreOptionsLayer")
+			PRESS("main-layer > tab-menu > editor-button")
+		});
+		this->defineKeybind("audio-tab", [this]() {
+			RETURN_IF_DISABLED("moreOptionsLayer")
+			PRESS("main-layer > tab-menu > audio-button")
+		});
+		this->defineKeybind("other-tab", [this]() {
+			RETURN_IF_DISABLED("moreOptionsLayer")
+			PRESS("main-layer > tab-menu > other-button")
+		});
+		this->defineKeybind("keys-tab", [this]() {
+			RETURN_IF_DISABLED("moreOptionsLayer")
+			PRESS("main-layer > tab-menu > keys-button")
 		});
 		return true;
 	}

@@ -66,9 +66,9 @@ class $modify(MyLevelBrowserLayer, LevelBrowserLayer) {
 	bool init(GJSearchObject* searchObject) {
 		if (!LevelBrowserLayer::init(searchObject) || this->m_isOverlay) return false;
 
-		m_fields->isMine = this->getChildByID("new-level-menu");
-		m_fields->isSaved = this->getChildByID("saved-menu");
-		m_fields->isSearch = this->getChildByID("refresh-menu");
+		m_fields->isMine = searchObject->m_searchType == SearchType::MyLevels || searchObject->m_searchType == SearchType::MyLists;
+		m_fields->isSaved = searchObject->m_searchType == SearchType::SavedLevels;
+		m_fields->isSearch = searchObject->m_searchType == SearchType::Search;
 
 		this->defineKeybind("find", [this]() {
 			SEARCHING_LEVELS_RETURN
@@ -223,6 +223,22 @@ class $modify(MyLeaderboardsLayer, LeaderboardsLayer) {
 			LEADERBOARDS_LAYER_RETURN
 			FIRST_BUTTON_IN("creators-menu")
 		});
+		this->defineKeybind("lb-stars", [this]() {
+			LEADERBOARDS_LAYER_RETURN
+			PRESS("right-side-menu > stars-button")
+		});
+		this->defineKeybind("lb-moons", [this]() {
+			LEADERBOARDS_LAYER_RETURN
+			PRESS("right-side-menu > moons-button")
+		});
+		this->defineKeybind("lb-demons", [this]() {
+			LEADERBOARDS_LAYER_RETURN
+			PRESS("right-side-menu > demons-button")
+		});
+		this->defineKeybind("lb-coins", [this]() {
+			LEADERBOARDS_LAYER_RETURN
+			PRESS("right-side-menu > user-coins-button")
+		});
 		return true;
 	}
 };
@@ -256,7 +272,7 @@ class $modify(MyProfilePage, ProfilePage) {
 		});
 		this->defineKeybind("comments", [this]() {
 			PROFILEPAGE_RETURN
-			PRESS_FROM_MAIN_LAYER("main-menu > comment-history-button")
+			PRESS_FROM_MAIN_LAYER("right-menu > comment-history-button")
 		});
 		this->defineKeybind("follow-user", [this]() {
 			PROFILEPAGE_RETURN

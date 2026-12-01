@@ -103,6 +103,17 @@
 			},
 			"migrate-from": "raydeeux.justenoughkeybinds/open-settings"
 		},
+		"open-game-settings": {
+			"name": "Game Settings",
+			"description": "Open the settings menu for Geometry Dash.",
+			"type": "keybind",
+			"default": {
+				"win": "Ctrl+O",
+				"mac": "Cmd+O",
+				"ios": "Cmd+O",
+				"android": "Ctrl+O"
+			}
+		},
 		"geode-mods-list": {
 			"name": "Geode Mods List",
 			"description": "Open the Geode mods list.\n\n<cy>JustEnoughKeybinds will try to make a best effort to open the Geode mods list without exiting the current screen if you have \"Geode in Pause Menu\" by hiimjasmine00 installed.</c>",
@@ -378,6 +389,83 @@
 				"android": "Ctrl+O"
 			},
 			"migrate-from": "raydeeux.justenoughkeybinds/more-options-layer"
+		},
+		"gameplay-tab": {
+			"name": "Gameplay Tab",
+			"description": "Switches to the gameplay tab.",
+			"type": "keybind",
+			"default": {
+				"win": "Ctrl+1",
+				"mac": "Ctrl+1",
+				"ios": "Ctrl+1",
+				"android": "Ctrl+1"
+			}
+		},
+		"visual-tab": {
+			"name": "Visual Tab",
+			"description": "Switches to the visual tab.",
+			"type": "keybind",
+			"default": {
+				"win": "Ctrl+2",
+				"mac": "Ctrl+2",
+				"ios": "Ctrl+2",
+				"android": "Ctrl+2"
+			}
+		},
+		"practice-tab":  {
+			"name": "Practice Tab",
+			"description": "Switches to the practice tab.",
+			"type": "keybind",
+			"default": {
+				"win": "Ctrl+3",
+				"mac": "Ctrl+3",
+				"ios": "Ctrl+3",
+				"android": "Ctrl+3"
+			}
+		},
+		"editor-tab": {
+			"name": "Editor Tab",
+			"description": "Switches to the editor tab.",
+			"type": "keybind",
+			"default": {
+				"win": "Ctrl+4",
+				"mac": "Ctrl+4",
+				"ios": "Ctrl+4",
+				"android": "Ctrl+4"
+			}
+		},
+		"audio-tab":  {
+			"name": "Audio Tab",
+			"description": "Switches to the audio tab.",
+			"type": "keybind",
+			"default": {
+				"win": "Ctrl+5",
+				"mac": "Ctrl+5",
+				"ios": "Ctrl+5",
+				"android": "Ctrl+5"
+			}
+		},
+		"other-tab": {
+			"name": "Other Tab",
+			"description": "Switches to the other tab.",
+			"type": "keybind",
+			"default": {
+				"win": "Ctrl+6",
+				"mac": "Ctrl+6",
+				"ios": "Ctrl+6",
+				"android": "Ctrl+6"
+			}
+		},
+		"keys-tab":  {
+			"name": "Keys Tab",
+			"description": "Switches to the keys tab.",
+			"type": "keybind",
+			"default": {
+				"win": "Ctrl+7",
+				"mac": "Ctrl+7",
+				"ios": "Ctrl+7",
+				"android": "Ctrl+7"
+			}
 		},
 		"previous-options-page": {
 			"name": "Previous Page",
@@ -1578,6 +1666,50 @@
 				"android": "Four"
 			},
 			"migrate-from": "raydeeux.justenoughkeybinds/lb-creators"
+		},
+		"lb-stars": {
+			"name": "Sort by Stars",
+			"description": "Sort the Leaderboards by Stars.",
+			"type": "keybind",
+			"default": {
+				"win": "Shift+One",
+				"mac": "Shift+One",
+				"ios": "Shift+One",
+				"android": "Shift+One"
+			}
+		},
+		"lb-moons": {
+			"name": "Sort by Moons",
+			"description": "Sort the Leaderboards by Moons.",
+			"type": "keybind",
+			"default": {
+				"win": "Shift+Two",
+				"mac": "Shift+Two",
+				"ios": "Shift+Two",
+				"android": "Shift+Two"
+			}
+		},
+		"lb-demons": {
+			"name": "Sort by Demons",
+			"description": "Sort the Leaderboards by Demons.",
+			"type": "keybind",
+			"default": {
+				"win": "Shift+Three",
+				"mac": "Shift+Three",
+				"ios": "Shift+Three",
+				"android": "Shift+Three"
+			}
+		},
+		"lb-coins": {
+			"name": "Sort by Coins",
+			"description": "Sort the Leaderboards by Coins.",
+			"type": "keybind",
+			"default": {
+				"win": "Shift+Four",
+				"mac": "Shift+Four",
+				"ios": "Shift+Four",
+				"android": "Shift+Four"
+			}
 		},
 		"menulayer-redash-keybinds-header": {
 			"name": "Overcharged Main Menu (MenuLayer) Keybinds",

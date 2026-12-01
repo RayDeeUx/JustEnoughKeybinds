@@ -13,7 +13,7 @@ $on_game(Loaded) {
 		if (!manager->isGlobed && modID == "dankmeme.globed2") manager->isGlobed = true;
 		if (!manager->isBetterInfo && modID == "cvolton.betterinfo") manager->isBetterInfo = true;
 		if (!manager->isLevelSize && modID == "hiimjustin000.level_size") manager->isLevelSize = true;
-		if (!manager->isFineOutline && modID == "alphalaneous.fine_outline") manager->isFineOutline = true;
+		if (!manager->isFineOutline && modID == "mat.finest_outline") manager->isFineOutline = true;
 		if (!manager->isSeparateDualIcons && modID == "weebify.separate_dual_icons") manager->isSeparateDualIcons = true;
 		if (!manager->isGeodeInPauseMenu && modID == "hiimjustin000.geode_in_pause_menu") manager->isGeodeInPauseMenu = true;
 	}
@@ -70,7 +70,7 @@ class $modify(MyMenuLayer, MenuLayer) {
 			EARLY_RETURN
 			MenuLayer::onGarage(nullptr);
 		});
-		this->defineKeybind("menulayer-online-menus", [this]() {
+		this->defineKeybind("menulayer-creator-menu", [this]() {
 			EARLY_RETURN
 			MenuLayer::onCreator(nullptr);
 		});

@@ -15,7 +15,7 @@
 #define CREATE_EDITOR_PAUSE_LAYER\
 	const bool noEPLBeforeFaking = !this->getParent()->getChildByType<EditorPauseLayer>(0);\
 	if (noEPLBeforeFaking) this->onPause(nullptr);\
-	const auto epl = this->getParent()->getChildByType<EditorPauseLayer>(0);\
+	const auto epl = CCScene::get()->getChildByType<EditorPauseLayer>(0);\
 	if (!epl) return;\
 	if (noEPLBeforeFaking) epl->setVisible(false);
 

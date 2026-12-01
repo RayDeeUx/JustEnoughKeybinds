@@ -36,8 +36,8 @@ $on_mod(Loaded) {
 		}
 		return ListenerResult::Propagate;
 	});
-	listenForKeybindSettingPresses("open-settings", [](Keybind const& keybind, bool down, bool repeat, double timestamp) {
-		if (!Utils::modEnabled() || !down || repeat || GJBaseGameLayer::get()) return ListenerResult::Propagate;
+	listenForKeybindSettingPresses("open-game-settings", [](Keybind const& keybind, bool down, bool repeat, double timestamp) {
+		if (!Utils::modEnabled() || !down || repeat) return ListenerResult::Propagate;
 		OptionsLayer::create()->onOptions(nullptr);
 		return ListenerResult::Propagate;
 	});

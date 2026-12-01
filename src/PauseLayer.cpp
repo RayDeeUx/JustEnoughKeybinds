@@ -27,7 +27,7 @@ class $modify(MyPauseLayer, PauseLayer) {
 		});
 		this->defineKeybind("editor-level-pause", [this]() {
 			EARLY_RETURN
-			const auto editorButton = this->querySelector("center-button-menu > edit-button");
+			const auto editorButton = this->m_mainLayer->querySelector("center-button-menu > edit-button");
 			if (!editorButton) return;
 			if (const auto editor = typeinfo_cast<CCMenuItemSpriteExtra*>(editorButton)) editor->activate();
 		});
