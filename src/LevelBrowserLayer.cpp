@@ -291,8 +291,8 @@ class $modify(MyInfoLayer, InfoLayer) {
 		}
 	};
 	DEFINE_KEYBIND
-	bool init(GJGameLevel* level, GJUserScore* profile, GJLevelList* list) {
-		if (!InfoLayer::init(level, profile, list)) return false;
+	bool init(GJGameLevel* level, GJUserScore* profile, GJLevelList* list, GJEditorSoundConfig* config) {
+		if (!InfoLayer::init(level, profile, list, config)) return false;
 		Manager::getSharedInstance()->infoLayers.push(this);
 		this->defineKeybind("refresh-page", [this]() {
 			INFOLAYER_RETURN
