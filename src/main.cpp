@@ -41,6 +41,14 @@ $on_mod(Loaded) {
 		OptionsLayer::create()->onOptions(nullptr);
 		return ListenerResult::Propagate;
 	});
+	listenForKeybindSettingPresses("keybinds-list", [](Keybind const& keybind, bool down, bool repeat, double timestamp) {
+		if (!Utils::modEnabled() || !down || repeat) return ListenerResult::Propagate;
+		GameSettingsLayer* gsl = GameSettingsLayer::create(GJBaseGameLayer::get() ? GJBaseGameLayer::get() : nullptr, 0);
+		gsl->show();
+		KeybindingsLayer::create(gsl)->show();
+		gsl->onClose(nullptr);
+		return ListenerResult::Propagate;
+	});
 
 	Mod::get()->setLoggingEnabled(Utils::getBool("logging"));
 	listenForSettingChanges<bool>("logging", [](bool logging){

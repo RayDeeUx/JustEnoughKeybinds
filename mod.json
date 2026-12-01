@@ -126,6 +126,17 @@
 			},
 			"migrate-from": "raydeeux.justenoughkeybinds/geode-mods-list"
 		},
+		"keybinds-list": {
+			"name": "Keybinds List",
+			"description": "Open the Keybinds list.",
+			"type": "keybind",
+			"default": {
+				"win": "Shift+Alt+Ctrl+K",
+				"mac": "Shift+Ctrl+Cmd+K",
+				"ios": "Shift+Ctrl+Cmd+K",
+				"android": "Shift+Alt+Ctrl+K"
+			}
+		},
 		"menulayer-keybinds-header": {
 			"name": "Main Menu (MenuLayer) Keybinds",
 			"type": "title"
