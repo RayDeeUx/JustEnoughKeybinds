@@ -4,7 +4,6 @@
 using namespace geode::prelude;
 
 #define RETURN_IF_DISABLED(setting) if (!Utils::modEnabled() || !Utils::getBool(setting)) return ret;
-#define PRESS_GENTLY(query) Utils::activateButtonSafe(query, ret);
 #define DEFINE_KEYBIND\
 	void defineKeybind(std::string id, std::function<void()> callback) {\
 		this->addEventListener(\
@@ -18,44 +17,43 @@ using namespace geode::prelude;
 
 class $modify(MyGameSettingsLayer, GameSettingsLayer) {
 	DEFINE_KEYBIND
-	static GameSettingsLayer* create(GJBaseGameLayer* bgl, int probPage) {
-		auto ret = GameSettingsLayer::create(bgl, probPage);
-		if (!ret) return nullptr;
-		ret->defineKeybind("previous-options-page", [ret]() {
+	void setupTabs() {
+		GameSettingsLayer::setupTabs();
+		this->defineKeybind("previous-options-page", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS_GENTLY("main-layer > button-menu > prev-button")
+			PRESS("main-layer > button-menu > prev-button")
 		});
-		ret->defineKeybind("next-options-page", [ret]() {
+		this->defineKeybind("next-options-page", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS_GENTLY("main-layer > button-menu > next-button")
+			PRESS("main-layer > button-menu > next-button")
 		});
-		ret->defineKeybind("gameplay-tab", [ret]() {
+		this->defineKeybind("gameplay-tab", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS_GENTLY("main-layer > tab-menu > gameplay-button")
+			PRESS("main-layer > tab-menu > gameplay-button")
 		});
-		ret->defineKeybind("visual-tab", [ret]() {
+		this->defineKeybind("visual-tab", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS_GENTLY("main-layer > tab-menu > visual-button")
+			PRESS("main-layer > tab-menu > visual-button")
 		});
-		ret->defineKeybind("practice-tab", [ret]() {
+		this->defineKeybind("practice-tab", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS_GENTLY("main-layer > tab-menu > practice-button")
+			PRESS("main-layer > tab-menu > practice-button")
 		});
-		ret->defineKeybind("editor-tab", [ret]() {
+		this->defineKeybind("editor-tab", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS_GENTLY("main-layer > tab-menu > editor-button")
+			PRESS("main-layer > tab-menu > editor-button")
 		});
-		ret->defineKeybind("audio-tab", [ret]() {
+		this->defineKeybind("audio-tab", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS_GENTLY("main-layer > tab-menu > audio-button")
+			PRESS("main-layer > tab-menu > audio-button")
 		});
-		ret->defineKeybind("other-tab", [ret]() {
+		this->defineKeybind("other-tab", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS_GENTLY("main-layer > tab-menu > other-button")
+			PRESS("main-layer > tab-menu > other-button")
 		});
-		ret->defineKeybind("keys-tab", [ret]() {
+		this->defineKeybind("keys-tab", [this]() {
 			RETURN_IF_DISABLED("moreOptionsLayer")
-			PRESS_GENTLY("main-layer > tab-menu > keys-button")
+			PRESS("main-layer > tab-menu > keys-button")
 		});
 		return ret;
 	}
