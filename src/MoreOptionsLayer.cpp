@@ -3,6 +3,7 @@
 
 using namespace geode::prelude;
 
+#define RETURN_IF_DISABLED(setting) if (!Utils::modEnabled() || !Utils::getBool(setting)) return ret;
 #define PRESS_GENTLY(query) Utils::activateButtonSafe(query, ret);
 #define DEFINE_KEYBIND\
 	void defineKeybind(std::string id, std::function<void()> callback) {\
@@ -14,9 +15,6 @@ using namespace geode::prelude;
 			}\
 		);\
 	}
-
-#define PRESS_GENTLY(query) Utils::activateButtonSafe(query, this);
-#define RETURN_IF_DISABLED(setting) if (!Utils::modEnabled() || !Utils::getBool(setting)) return ret;
 
 class $modify(MyGameSettingsLayer, GameSettingsLayer) {
 	DEFINE_KEYBIND
