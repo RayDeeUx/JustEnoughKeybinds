@@ -3,7 +3,8 @@
 
 using namespace geode::prelude;
 
-#define RETURN_IF_DISABLED(setting) if (!Utils::modEnabled() || !Utils::getBool(setting)) return ret;
+#define RETURN_IF_DISABLED(setting) if (!Utils::modEnabled() || !Utils::getBool(setting)) return;
+#define PRESS(query) Utils::activateButtonSafe(query, this);
 #define DEFINE_KEYBIND\
 	void defineKeybind(std::string id, std::function<void()> callback) {\
 		this->addEventListener(\
@@ -55,6 +56,5 @@ class $modify(MyGameSettingsLayer, GameSettingsLayer) {
 			RETURN_IF_DISABLED("moreOptionsLayer")
 			PRESS("main-layer > tab-menu > keys-button")
 		});
-		return ret;
 	}
 };
