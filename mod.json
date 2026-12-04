@@ -132,10 +132,9 @@
 			"type": "keybind",
 			"default": {
 				"win": "Shift+Alt+Ctrl+K",
-				"mac": "Shift+Ctrl+Cmd+K",
-				"ios": "Shift+Ctrl+Cmd+K",
-				"android": "Shift+Alt+Ctrl+K"
-			}
+				"mac": "Shift+Ctrl+Cmd+K"
+			},
+			"platforms": ["win", "mac"]
 		},
 		"menulayer-keybinds-header": {
 			"name": "Main Menu (MenuLayer) Keybinds",

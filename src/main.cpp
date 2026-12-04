@@ -41,6 +41,7 @@ $on_mod(Loaded) {
 		OptionsLayer::create()->onOptions(nullptr);
 		return ListenerResult::Propagate;
 	});
+	#ifndef GEODE_IS_MOBILE
 	listenForKeybindSettingPresses("keybinds-list", [](Keybind const& keybind, bool down, bool repeat, double timestamp) {
 		if (!Utils::modEnabled() || !down || repeat) return ListenerResult::Propagate;
 		GameSettingsLayer* gsl = GameSettingsLayer::create(GJBaseGameLayer::get() ? GJBaseGameLayer::get() : nullptr, 0);
@@ -49,7 +50,7 @@ $on_mod(Loaded) {
 		gsl->onClose(nullptr);
 		return ListenerResult::Propagate;
 	});
-
+	#endif
 	Mod::get()->setLoggingEnabled(Utils::getBool("logging"));
 	listenForSettingChanges<bool>("logging", [](bool logging){
 		Mod::get()->setLoggingEnabled(logging);
